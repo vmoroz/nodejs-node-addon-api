@@ -98,6 +98,9 @@
         'basic_types/value.cc',
         'concepts.cc',
       ],
+      'build_sources_maybe_ordering': [
+        'maybe_ordering/maybe_ordering.cc'
+      ],
       'want_coverage': '<!(node -p process.env.npm_config_coverage)',
       'use_node_api_headers': '<!(node -p process.env.use_node_api_headers)',
       'conditions': [
@@ -177,6 +180,34 @@
       'dependencies': ['../node_addon_api.gyp:node_addon_api'],
       'sources': ['>@(build_sources)'],
       'defines': ['NAPI_CPP_CUSTOM_NAMESPACE=cstm']
+    },
+    {
+      'target_name': 'binding_maybe_ordering_cpp17',
+      'dependencies': ['../node_addon_api.gyp:node_addon_api_except'],
+      'sources': ['>@(build_sources_maybe_ordering)'],
+      'cflags_cc': ['-std=c++17'],
+      'msvs_settings': {
+        'VCCLCompilerTool': {
+          'AdditionalOptions': ['/std:c++17']
+        }
+      },
+      'xcode_settings': {
+        'CLANG_CXX_LANGUAGE_STANDARD': 'c++17'
+      }
+    },
+    {
+      'target_name': 'binding_maybe_ordering_cpp20',
+      'dependencies': ['../node_addon_api.gyp:node_addon_api_except'],
+      'sources': ['>@(build_sources_maybe_ordering)'],
+      'cflags_cc': ['-std=c++20'],
+      'msvs_settings': {
+        'VCCLCompilerTool': {
+          'AdditionalOptions': ['/std:c++20']
+        }
+      },
+      'xcode_settings': {
+        'CLANG_CXX_LANGUAGE_STANDARD': 'c++20'
+      }
     },
   ],
 }
